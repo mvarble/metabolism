@@ -214,6 +214,7 @@ CREATE TABLE food (
   serving_label         text,
   recipe_yield_g        numeric(12,4),
   flags                 text[] NOT NULL DEFAULT '{}',
+  source_group          text,          -- stable upstream identity across versions, e.g. 'fdc:sr_legacy:ndb:11090'
   supersedes_id         uuid REFERENCES food(id),
   is_current            boolean NOT NULL DEFAULT true,
   search_tsv            tsvector GENERATED ALWAYS AS
@@ -225,6 +226,7 @@ CREATE INDEX food_search_tsv ON food USING gin (search_tsv) WHERE is_current;
 CREATE INDEX food_name_trgm  ON food USING gin (name gin_trgm_ops) WHERE is_current;
 CREATE INDEX food_owner      ON food (owner_id) WHERE owner_id IS NOT NULL;
 CREATE INDEX food_supersedes ON food (supersedes_id) WHERE supersedes_id IS NOT NULL;
+CREATE INDEX food_source_group ON food (source_group) WHERE is_current AND source_group IS NOT NULL;
 
 CREATE TABLE food_nutrient (
   food_id      uuid NOT NULL REFERENCES food(id) ON DELETE CASCADE,

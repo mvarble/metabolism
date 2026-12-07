@@ -1,0 +1,27 @@
+{
+  "name": "fdc_foundation_food_csv_2026-10-29",
+  "source": "fdc",
+  "kind": "fdc_foundation",
+  "released_on": "2026-10-29",
+  "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_csv_2026-10-29.zip",
+  "lfs_path": "datasets/archives/fdc/FoodData_Central_foundation_food_csv_2026-10-29.zip",
+  "sha256": "c3158a5d1b758f56ef20ec76d93603d2bf872e739d51f5f3079e3ef46181351a",
+  "bytes": 4209875,
+  "http": {
+    "etag": "\"6aff073c-403cd3\"",
+    "last_modified": "Thu, 19 Nov 2026 14:27:08 GMT"
+  },
+  "required_members": [
+    "food.csv",
+    "food_nutrient.csv",
+    "nutrient.csv",
+    "food_portion.csv",
+    "measure_unit.csv",
+    "foundation_food.csv",
+    "food_category.csv",
+    "food_calorie_conversion_factor.csv",
+    "food_nutrient_conversion_factor.csv"
+  ],
+  "licence": "CC0-1.0",
+  "citation": "U.S. Department of Agriculture, Agricultural Research Service. FoodData Central, 2026. fdc.nal.usda.gov."
+}

@@ -1,0 +1,27 @@
+{
+  "name": "fdc_sr_legacy_food_csv_2018-04",
+  "source": "fdc",
+  "kind": "fdc_sr_legacy",
+  "released_on": "2018-04-01",
+  "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip",
+  "lfs_path": "datasets/archives/fdc/FoodData_Central_sr_legacy_food_csv_2018-04.zip",
+  "sha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0",
+  "bytes": 6074592,
+  "http": {
+    "etag": "\"65398c05-5cb0e0\"",
+    "last_modified": "Wed, 25 Oct 2023 21:43:33 GMT"
+  },
+  "required_members": [
+    "food.csv",
+    "food_nutrient.csv",
+    "nutrient.csv",
+    "food_portion.csv",
+    "measure_unit.csv",
+    "sr_legacy_food.csv",
+    "food_category.csv",
+    "food_calorie_conversion_factor.csv",
+    "food_nutrient_conversion_factor.csv"
+  ],
+  "licence": "CC0-1.0",
+  "citation": "U.S. Department of Agriculture, Agricultural Research Service. FoodData Central, 2018. fdc.nal.usda.gov."
+}

@@ -1,0 +1,25 @@
+{
+  "name": "fdc_survey_food_csv_2024-10-31",
+  "source": "fdc",
+  "kind": "fdc_fndds",
+  "released_on": "2024-10-31",
+  "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_survey_food_csv_2024-10-31.zip",
+  "lfs_path": "datasets/archives/fdc/FoodData_Central_survey_food_csv_2024-10-31.zip",
+  "sha256": "5ccc25ec2777a8982fbb61378a42f415316173eb11e48c9a8ba4cb19f5a4f29c",
+  "bytes": 3325692,
+  "http": {
+    "etag": "\"679186e5-32befc\"",
+    "last_modified": "Thu, 23 Jan 2025 00:01:41 GMT"
+  },
+  "required_members": [
+    "food.csv",
+    "food_nutrient.csv",
+    "nutrient.csv",
+    "food_portion.csv",
+    "measure_unit.csv",
+    "survey_fndds_food.csv",
+    "wweia_food_category.csv"
+  ],
+  "licence": "CC0-1.0",
+  "citation": "U.S. Department of Agriculture, Agricultural Research Service. FoodData Central, 2024. fdc.nal.usda.gov."
+}

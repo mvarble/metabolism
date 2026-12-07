@@ -1,0 +1,30 @@
+{
+  "name": "@metabolism/datasets",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Dataset tooling: fetch, verify, stage and import pinned upstream releases (SPEC §6)",
+  "bin": {
+    "metabolism-datasets": "./dist/main.js"
+  },
+  "scripts": {
+    "cli": "tsx --conditions=source src/main.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit -p .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@metabolism/db": "workspace:*",
+    "@metabolism/nutrition": "workspace:*",
+    "pg": "^8.23.1",
+    "pg-copy-streams": "^7.0.0",
+    "undici": "^8.14.1",
+    "uuidv7": "^1.2.1",
+    "yauzl": "^3.4.0"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.23.1",
+    "@types/pg-copy-streams": "^1.2.5",
+    "@types/yauzl": "^3.4.0"
+  }
+}

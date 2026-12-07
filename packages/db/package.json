@@ -5,7 +5,8 @@
   "type": "module",
   "description": "PostgreSQL schema (dbmate migrations) and generated Kysely types",
   "exports": {
-    ".": "./src/types.ts"
+    ".": "./src/types.ts",
+    "./testing": "./src/testing.ts"
   },
   "scripts": {
     "up": "dbmate --migrations-dir ./migrations --no-dump-schema up",
@@ -19,7 +20,9 @@
     "@types/pg": "^8.23.1",
     "dbmate": "^2.38.2",
     "kysely": "^0.29.9",
-    "kysely-codegen": "^0.20.0",
+    "kysely-codegen": "^0.20.0"
+  },
+  "dependencies": {
     "pg": "^8.23.1"
   }
 }

@@ -209,6 +209,7 @@ export interface Food {
   reported_basis: Generated<FoodBasis>;
   search_tsv: Generated<string | null>;
   serving_label: string | null;
+  source_group: string | null;
   source_id: string;
   source_quality: number;
   supersedes_id: string | null;

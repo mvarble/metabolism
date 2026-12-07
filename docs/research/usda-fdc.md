@@ -39,9 +39,16 @@ The CSV schema is shared across types (`food`, `food_nutrient`, `nutrient`,
    first download returned a stale **1.1 MB** archive with no `food.csv`,
    `food_nutrient.csv` or `food_portion.csv`. A second request returned the
    correct 4.2 MB file (`Last-Modified: 19 Nov 2026`, `ETag: "6aff073c-403cd3"`).
+   **Update 2026-12-07:** this isn't a stale cache on our side. Repeated `HEAD`
+   requests to the same URL alternate between `Content-Length: 4209875`,
+   `ETag: "6aff073c-403cd3"` (v2, 19 Nov) and `Content-Length: 1127612`,
+   `ETag: "6ae24373-1134bc"` (v1, 28 Oct): USDA's load-balanced origin still
+   has the broken v1 on at least one backend.
    **Consequence:** the download script must record the `ETag`, `Last-Modified`,
    size and SHA-256 of each archive, check that the required member files are
-   present, and fail loudly otherwise.
+   present, and **retry until the pinned bytes arrive** (the datasets CLI does
+   all of this). Mirroring pinned archives in Git LFS avoids the problem
+   entirely.
 2. **Archives aren't self-contained in the same way.** Before April 2023, the
    "Supporting Data" (nutrient list, measure units, …) was a separate download.
    Since then every archive includes it. The Branded archive also bundles
