@@ -1,0 +1,2 @@
+# Mirrored upstream dataset archives live in Git LFS (SPEC §6.1).
+datasets/archives/** filter=lfs diff=lfs merge=lfs -text

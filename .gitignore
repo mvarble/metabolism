@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.cache/
+coverage/
+*.log
+.env
+.env.*
+!.env.example
+deploy/secrets/
+__pycache__/
+*.tsbuildinfo

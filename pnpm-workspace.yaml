@@ -1,0 +1,8 @@
+packages:
+  - apps/*
+  - packages/*
+  - datasets/cli
+onlyBuiltDependencies:
+  - dbmate
+  - esbuild
+  - "@node-rs/argon2"

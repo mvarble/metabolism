@@ -1,0 +1,25 @@
+{
+  "name": "@metabolism/db",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "PostgreSQL schema (dbmate migrations) and generated Kysely types",
+  "exports": {
+    ".": "./src/types.ts"
+  },
+  "scripts": {
+    "up": "dbmate --migrations-dir ./migrations --no-dump-schema up",
+    "down": "dbmate --migrations-dir ./migrations --no-dump-schema rollback",
+    "new": "dbmate --migrations-dir ./migrations new",
+    "status": "dbmate --migrations-dir ./migrations status",
+    "codegen": "kysely-codegen --dialect postgres --out-file ./src/types.ts --numeric-parser string --date-parser string --exclude-pattern schema_migrations",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "devDependencies": {
+    "@types/pg": "^8.23.1",
+    "dbmate": "^2.38.2",
+    "kysely": "^0.29.9",
+    "kysely-codegen": "^0.20.0",
+    "pg": "^8.23.1"
+  }
+}
