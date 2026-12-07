@@ -1,0 +1,13 @@
+**/node_modules
+**/dist
+.git
+.cache
+coverage
+**/*.log
+.env
+.env.*
+deploy/secrets
+deploy/backups
+datasets/archives
+docs
+scripts/research

@@ -1,0 +1,41 @@
+# Weekly: HEAD each pinned upstream archive; open an issue when one changed (SPEC §6.3, §17).
+name: Datasets upstream check
+
+on:
+  schedule:
+    - cron: "17 14 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check-upstream:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { lfs: false }
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Check
+        id: check
+        run: |
+          set +e
+          pnpm --silent datasets check-upstream > report.txt
+          code=$?
+          cat report.txt
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          [ $code -eq 0 ] || [ $code -eq 2 ]
+      - name: Open an issue
+        if: steps.check.outputs.code == '2'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Upstream dataset changed ($(date -u +%F))"
+          body=$(printf 'A pinned upstream archive changed (ETag, size or status).\n\n```\n%s\n```\n\nReview it, then re-pin with `pnpm datasets pin <url>` and commit the manifest and LFS archive.' "$(cat report.txt)")
+          gh api repos/${{ github.repository }}/issues -f title="$title" -f body="$body"

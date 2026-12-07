@@ -1,0 +1,28 @@
+# Edge for metabolism (SPEC §16). SITE_ADDRESS is a domain (automatic HTTPS)
+# or ":80" for plain HTTP behind another proxy / on a LAN.
+{$SITE_ADDRESS::80} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options nosniff
+		Referrer-Policy same-origin
+		X-Frame-Options DENY
+		Permissions-Policy "camera=(self), geolocation=(), microphone=()"
+		Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+		-Server
+	}
+
+	@api path /v1/* /mcp /mcp/* /.well-known/oauth-*
+	handle @api {
+		reverse_proxy {$SERVER_UPSTREAM:server:8080}
+	}
+
+	handle {
+		root * /srv
+		@assets path /assets/*
+		header @assets Cache-Control "public, max-age=31536000, immutable"
+		try_files {path} /index.html
+		file_server
+	}
+}
