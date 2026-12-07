@@ -1,0 +1,8 @@
+{
+  "name": "@metabolism/api-contract",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "OpenAPI 3.1 document generated from the server's route schemas (SPEC §9.1). Regenerate with `pnpm --filter @metabolism/server openapi`; CI fails on drift.",
+  "exports": { "./openapi.json": "./openapi.json" }
+}

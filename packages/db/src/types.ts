@@ -374,6 +374,16 @@ export interface UserSession {
   user_id: string;
 }
 
+export interface VMealItemNutrient {
+  amount: Numeric | null;
+  food_id: string | null;
+  local_date: string | null;
+  meal_id: string | null;
+  meal_item_id: string | null;
+  nutrient_id: number | null;
+  user_id: string | null;
+}
+
 export interface DB {
   access_grant: AccessGrant;
   api_token: ApiToken;
@@ -402,4 +412,5 @@ export interface DB {
   recipe_component: RecipeComponent;
   user_profile: UserProfile;
   user_session: UserSession;
+  v_meal_item_nutrient: VMealItemNutrient;
 }
