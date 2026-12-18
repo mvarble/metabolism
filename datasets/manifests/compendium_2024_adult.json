@@ -1,0 +1,101 @@
+{
+  "name": "compendium_2024_adult",
+  "source": "compendium",
+  "kind": "compendium_html",
+  "released_on": "2024-01-01",
+  "pages": [
+    {
+      "heading": "Bicycling",
+      "url": "https://pacompendium.com/bicycling"
+    },
+    {
+      "heading": "Conditioning Exercise",
+      "url": "https://pacompendium.com/conditioning-exercise"
+    },
+    {
+      "heading": "Dancing",
+      "url": "https://pacompendium.com/dancing"
+    },
+    {
+      "heading": "Fishing and Hunting",
+      "url": "https://pacompendium.com/fishing-hunting"
+    },
+    {
+      "heading": "Home Activities",
+      "url": "https://pacompendium.com/home-activities"
+    },
+    {
+      "heading": "Home Repair",
+      "url": "https://pacompendium.com/home-repair"
+    },
+    {
+      "heading": "Inactivity",
+      "url": "https://pacompendium.com/inactivity"
+    },
+    {
+      "heading": "Lawn and Garden",
+      "url": "https://pacompendium.com/lawn-garden"
+    },
+    {
+      "heading": "Miscellaneous",
+      "url": "https://pacompendium.com/miscellaneous"
+    },
+    {
+      "heading": "Music Playing",
+      "url": "https://pacompendium.com/music-playing"
+    },
+    {
+      "heading": "Occupation",
+      "url": "https://pacompendium.com/occupation"
+    },
+    {
+      "heading": "Religious Activities",
+      "url": "https://pacompendium.com/religious-activities"
+    },
+    {
+      "heading": "Running",
+      "url": "https://pacompendium.com/running"
+    },
+    {
+      "heading": "Self Care",
+      "url": "https://pacompendium.com/self-care"
+    },
+    {
+      "heading": "Sexual Activity",
+      "url": "https://pacompendium.com/sexual-activity"
+    },
+    {
+      "heading": "Sports",
+      "url": "https://pacompendium.com/sports"
+    },
+    {
+      "heading": "Transportation",
+      "url": "https://pacompendium.com/transportation"
+    },
+    {
+      "heading": "Video Games",
+      "url": "https://pacompendium.com/video-games"
+    },
+    {
+      "heading": "Volunteer Activities",
+      "url": "https://pacompendium.com/volunteer-activities"
+    },
+    {
+      "heading": "Walking",
+      "url": "https://pacompendium.com/walking"
+    },
+    {
+      "heading": "Water Activities",
+      "url": "https://pacompendium.com/water-activities"
+    },
+    {
+      "heading": "Winter Activities",
+      "url": "https://pacompendium.com/winter-activities"
+    }
+  ],
+  "rows_sha256": "503c53251430334b8aa3c6cf52c41f1795a399b6eeb0aa33dd848153467d593d",
+  "rows": 1111,
+  "licence": "Free to use with citation; MET values must not be altered.",
+  "citation": "Herrmann SD, Willis EA, Ainsworth BE, et al. 2024 Adult Compendium of Physical Activities: A third update of the energy costs of human activities. J Sport Health Sci. 2024;13(1):6-12.",
+  "notes": "Fetched from pacompendium.com at import time; not mirrored in the repository (SPEC 19.7)."
+}

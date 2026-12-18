@@ -1,0 +1,29 @@
+{
+  "name": "@metabolism/datasets",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "bin": {
+    "datasets": "./src/cli.ts"
+  },
+  "scripts": {
+    "cli": "tsx src/cli.ts",
+    "typecheck": "tsc -p .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@metabolism/db": "workspace:^",
+    "@metabolism/nutrition": "workspace:^",
+    "csv-parse": "^7.0.3",
+    "kysely": "^0.29.10",
+    "pg": "^8.23.1",
+    "yauzl": "^3.4.0"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.23.1",
+    "@types/yauzl": "^3.4.0"
+  }
+}

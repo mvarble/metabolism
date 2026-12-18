@@ -1,0 +1,8 @@
+packages:
+  - apps/server
+  - apps/web
+  - packages/*
+  - datasets/cli
+onlyBuiltDependencies:
+  - esbuild
+  - '@node-rs/argon2'

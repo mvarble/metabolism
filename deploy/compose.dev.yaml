@@ -1,0 +1,17 @@
+# Development database (SPEC §16 compose.dev): Postgres 18 on 127.0.0.1:55432.
+#   docker compose -f deploy/compose.dev.yaml up -d
+#   DATABASE_URL=postgres://metabolism:dev@127.0.0.1:55432/metabolism pnpm datasets import --all
+#   DATABASE_URL=... PORT=3998 BOOTSTRAP_HANDLE=me BOOTSTRAP_PASSWORD=devpassword123 pnpm dev
+#   pnpm --filter @metabolism/web dev   # Vite on :5173, proxies /v1 etc. to :3998
+name: metabolism-dev
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: metabolism
+      POSTGRES_PASSWORD: dev
+      POSTGRES_DB: metabolism
+    ports: ['127.0.0.1:55432:5432']
+    volumes: [pgdata:/var/lib/postgresql]
+volumes:
+  pgdata:

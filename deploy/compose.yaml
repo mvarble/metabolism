@@ -1,0 +1,98 @@
+# Production compose for metabolism (SPEC §16).
+#
+# Installed to /opt/metabolism by deploy/install.sh and started at boot by
+# metabolism.service. Settings live in /opt/metabolism/.env (see .env.example).
+# The server image (metabolism-server:local) is built from the repository by
+# install.sh. TLS is done by the host nginx (deploy/nginx), not Caddy; the
+# server also serves the web client, so there's no separate web service.
+
+name: metabolism
+
+services:
+  postgres:
+    container_name: metabolism_postgres
+    image: postgres:18
+    # Run as the host user so the data dir on /yotta stays owned by them.
+    user: '${APP_UID:-1000}:${APP_GID:-1000}'
+    environment:
+      POSTGRES_USER: ${DB_USERNAME:-metabolism}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+      POSTGRES_DB: ${DB_DATABASE_NAME:-metabolism}
+      POSTGRES_INITDB_ARGS: '--data-checksums'
+      TZ: ${TZ:-UTC}
+    volumes:
+      # Postgres 18 images keep data under /var/lib/postgresql/18/docker,
+      # so mount the parent directory.
+      - ${DB_DATA_LOCATION:?set DB_DATA_LOCATION in .env}:/var/lib/postgresql
+    shm_size: 128mb
+    restart: always
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  server:
+    container_name: metabolism_server
+    image: metabolism-server:${IMAGE_TAG:-local}
+    user: '${APP_UID:-1000}:${APP_GID:-1000}'
+    environment: &server-env
+      DATABASE_URL: postgres://${DB_USERNAME:-metabolism}:${DB_PASSWORD}@postgres:5432/${DB_DATABASE_NAME:-metabolism}
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:3000}
+      TZ: ${TZ:-UTC}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      FDC_API_KEY: ${FDC_API_KEY:-}
+      OFF_USER_AGENT: ${OFF_USER_AGENT:-metabolism/0.1 (self-hosted nutrition log)}
+      BOOTSTRAP_HANDLE: ${BOOTSTRAP_HANDLE:-}
+      BOOTSTRAP_PASSWORD: ${BOOTSTRAP_PASSWORD:-}
+      BOOTSTRAP_TIMEZONE: ${TZ:-UTC}
+      IMPORT_DATASETS_ON_START: ${IMPORT_DATASETS_ON_START:-true}
+    volumes: &server-volumes
+      # Downloaded upstream archives (FDC zips, Compendium pages), re-fetchable.
+      - ${DATASETS_CACHE_LOCATION:-/yotta/metabolism/datasets}:/data/datasets
+    ports:
+      # Localhost only: nginx proxies to it (deploy/nginx/metabolism).
+      - '${SERVER_BIND:-127.0.0.1}:${SERVER_PORT:-3000}:3000'
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: always
+
+  # One-shot dataset tooling (SPEC §6.3):
+  #   docker compose run --rm datasets import --all
+  datasets:
+    image: metabolism-server:${IMAGE_TAG:-local}
+    profiles: [tools]
+    user: '${APP_UID:-1000}:${APP_GID:-1000}'
+    entrypoint: ['node', 'datasets.mjs']
+    command: ['list']
+    environment: *server-env
+    volumes: *server-volumes
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  backup:
+    # Nightly pg_dump into BACKUP_LOCATION (inside /yotta/storage, which
+    # restic backs up). The live data dir stays outside it on purpose:
+    # copying it while Postgres runs isn't a consistent backup.
+    container_name: metabolism_backup
+    image: postgres:18
+    entrypoint: ['bash', '/backup.sh']
+    user: '${APP_UID:-1000}:${APP_GID:-1000}'
+    environment:
+      PGHOST: postgres
+      PGUSER: ${DB_USERNAME:-metabolism}
+      PGPASSWORD: ${DB_PASSWORD}
+      PGDATABASE: ${DB_DATABASE_NAME:-metabolism}
+      BACKUP_TIME: ${BACKUP_TIME:-02:00}
+      BACKUP_KEEP: ${BACKUP_KEEP:-14}
+      TZ: ${TZ:-UTC}
+    volumes:
+      - ./backup/backup.sh:/backup.sh:ro
+      - ${BACKUP_LOCATION:-/yotta/storage/metabolism/backups}:/backups
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: always

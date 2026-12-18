@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **Draft v0.1** (2026-12-04): nothing is implemented yet |
+| Status | **v0.1 implemented** (2026-12-18): phases 0–2 and most of 3; open questions settled in [`adr/0001-v1-decisions.md`](adr/0001-v1-decisions.md) |
 | Scope | Monorepo: REST server, PostgreSQL schema, dataset tooling, Docker deployment, web client, (later) iOS client |
 | Companion docs | [`research/usda-fdc.md`](research/usda-fdc.md), [`research/nutrition-databases.md`](research/nutrition-databases.md) |
 

@@ -1,0 +1,30 @@
+code,name,unit,category,is_core,fdc_ids,fdc_nbrs,off_key,off_factor
+energy,Energy,kcal,energy,true,2048|1008|2047,958|208|957,energy-kcal,1
+protein,Protein,g,macro,true,1003,203,proteins,1
+fat,Total fat,g,lipid,true,1004|1085,204|298,fat,1
+sat_fat,Saturated fat,g,lipid,true,1258,606,saturated-fat,1
+mufa,Monounsaturated fat,g,lipid,false,1292,645,monounsaturated-fat,1
+pufa,Polyunsaturated fat,g,lipid,false,1293,646,polyunsaturated-fat,1
+trans_fat,Trans fat,g,lipid,false,1257,605,trans-fat,1
+cholesterol,Cholesterol,mg,lipid,false,1253,601,cholesterol,1000
+carb,Carbohydrate,g,carb,true,1005|1050,205|205.2,carbohydrates,1
+fiber,Fiber,g,carb,true,1079|2033,291|293,fiber,1
+sugars,Sugars,g,carb,true,2000|1063,269|269.3,sugars,1
+added_sugars,Added sugars,g,carb,true,1235,539,added-sugars,1
+alcohol,Alcohol,g,other,true,1018,221,,
+water,Water,g,other,false,1051,255,,
+caffeine,Caffeine,mg,other,false,1057,262,caffeine,1000
+sodium,Sodium,mg,mineral,true,1093,307,sodium,1000
+potassium,Potassium,mg,mineral,false,1092,306,potassium,1000
+calcium,Calcium,mg,mineral,false,1087,301,calcium,1000
+iron,Iron,mg,mineral,false,1089,303,iron,1000
+magnesium,Magnesium,mg,mineral,false,1090,304,magnesium,1000
+phosphorus,Phosphorus,mg,mineral,false,1091,305,phosphorus,1000
+zinc,Zinc,mg,mineral,false,1095,309,zinc,1000
+vit_a_rae,Vitamin A (RAE),ug,vitamin,false,1106,320,vitamin-a,1000000
+vit_c,Vitamin C,mg,vitamin,false,1162,401,vitamin-c,1000
+vit_d,Vitamin D,ug,vitamin,false,1114,328,vitamin-d,1000000
+vit_e,Vitamin E,mg,vitamin,false,1109,323,vitamin-e,1000
+vit_k,Vitamin K,ug,vitamin,false,1185,430,vitamin-k,1000000
+vit_b12,Vitamin B12,ug,vitamin,false,1178,418,vitamin-b12,1000000
+folate_dfe,Folate (DFE),ug,vitamin,false,1190,435,folates,1000000

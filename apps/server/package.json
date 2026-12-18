@@ -1,0 +1,36 @@
+{
+  "name": "@metabolism/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "build": "node build.mjs",
+    "typecheck": "tsc -p .",
+    "test": "vitest run",
+    "openapi": "tsx src/openapi.ts",
+    "openapi:check": "tsx src/openapi.ts --check"
+  },
+  "dependencies": {
+    "@fastify/cookie": "^11.1.6",
+    "@fastify/formbody": "^9.0.2",
+    "@fastify/rate-limit": "^11.3.0",
+    "@fastify/static": "^11.0.0",
+    "@fastify/swagger": "^9.10.0",
+    "@metabolism/datasets": "workspace:^",
+    "@metabolism/db": "workspace:^",
+    "@metabolism/nutrition": "workspace:^",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@node-rs/argon2": "^2.2.2",
+    "fastify": "^5.12.10",
+    "fastify-type-provider-zod": "^7.0.0",
+    "kysely": "^0.29.10",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@testcontainers/postgresql": "^12.2.3",
+    "@types/pg": "^8.23.1",
+    "esbuild": "^0.28.2"
+  }
+}
